@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Community Shelter A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.12,28.60]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Community Shelter B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.18,28.63]
+      }
+    }
+
+  ]
+}

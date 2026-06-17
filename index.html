@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Response Command Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main App Layout -->
+    <div id="app-container">
+
+        <!-- Sidebar Panel -->
+        <aside id="sidebar">
+            <!-- Header -->
+            <header class="sidebar-header">
+                <div class="logo-area">
+                    <div class="logo-text">
+                        <h1>Government of NCT Delhi</h1>
+                        <span class="sub-logo">COMMAND CENTER</span>
+                    </div>
+                </div>
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">LIVE</span>
+                </div>
+            </header>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card" id="stat-flood-zones">
+                        <span class="stat-label">Flood Zones</span>
+                        <div class="stat-value-container">
+                            <span class="stat-number" id="count-floods">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-shelters">
+                        <span class="stat-label">Shelters</span>
+                        <div class="stat-value-container">
+                            <span class="stat-number" id="count-shelters">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-incidents">
+                        <span class="stat-label">Incidents</span>
+                        <div class="stat-value-container">
+                            <span class="stat-number" id="count-incidents">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-weather">
+                        <span class="stat-label">Alert Level</span>
+                        <div class="stat-value-container">
+                            <span class="stat-number text-red"
+                                style="font-size: 1.05rem; font-weight: 700;">SEVERE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar Navigation/Tabs or Accordion Sections -->
+            <div class="sidebar-content">
+
+                <!-- Controls & Filters Section -->
+                <div class="control-panel panel-card">
+                    <h3 class="panel-title">Map Layers</h3>
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-flood" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">Flood Zones</span>
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-shelters" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">Emergency Shelters</span>
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-user-reports" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">Active Reports</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Interactive Lists -->
+                <div class="list-panel panel-card">
+                    <h3 class="panel-title">Flood Risk Zones</h3>
+                    <div class="list-container" id="flood-list">
+                        <div class="list-placeholder">Loading areas...</div>
+                    </div>
+                </div>
+
+                <div class="list-panel panel-card">
+                    <h3 class="panel-title">Safe Shelters</h3>
+                    <div class="list-container" id="shelter-list">
+                        <div class="list-placeholder">Loading shelters...</div>
+                    </div>
+                </div>
+
+                <div class="list-panel panel-card">
+                    <h3 class="panel-title">Active Incident Reports</h3>
+                    <div class="list-container" id="incident-list">
+                        <div class="list-empty">No active reports. Click map or use form below to report.</div>
+                    </div>
+                </div>
+
+                <!-- Incident Reporting Form -->
+                <div class="report-panel panel-card">
+                    <h3 class="panel-title">Submit Field Report</h3>
+                    <form id="report-form" class="report-form">
+                        <div class="form-group">
+                            <label for="report-type">Incident Type</label>
+                            <select id="report-type" required>
+                                <option value="flooding">High Water / Flooding</option>
+                                <option value="earthquake">Earthquake / Tremor</option>
+                                <option value="roadblock">Road Blocked / Debris</option>
+                                <option value="powerline">Downed Power Line</option>
+                                <option value="shelter_request">Assistance Required</option>
+                                <option value="other">Other Hazard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="report-title">Description / Details</label>
+                            <input type="text" id="report-title" placeholder="e.g., Water rising near Main St" required>
+                        </div>
+                        <div class="form-group form-hint">
+                            <span>Submit report then click on the map to place the location pin.</span>
+                        </div>
+                        <button type="submit" id="btn-submit-report" class="btn btn-primary">
+                            Report Location
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <footer class="sidebar-footer">
+                <div class="emergency-hotlines">
+                    <div class="hotline-item">
+                        <span>Emergency Helpline:</span>
+                        <a href="tel:108" class="hotline-number">108</a>
+                    </div>
+                    <div class="hotline-item">
+                        <span>Disaster Response:</span>
+                        <a href="tel:1078" class="hotline-number">1078</a>
+                    </div>
+                </div>
+            </footer>
+        </aside>
+
+        <!-- Map Container -->
+        <main id="map-wrapper">
+            <div id="map"></div>
+            <!-- Alert Badge Floating on Map -->
+            <div id="map-overlay-info" class="map-floating-card">
+                <span class="info-label">Active Monitoring Area</span>
+                <span class="info-detail" id="map-view-coordinates">Delhi NCR, IN</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
